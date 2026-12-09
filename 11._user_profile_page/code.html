@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — CareerNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2547',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#0F2547',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#0F2547',
+        'tertiary': '#0369A1',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E0F2FE',
+        'on-tertiary-container': '#0F2547',
+        'background': '#F7F9FB',
+        'on-background': '#0F2547',
+        'surface': '#F7F9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE5F0',
+        'surface-container-highest': '#CFDCEB',
+        'on-surface': '#0F2547',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Student Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="p-gutter-md flex flex-col gap-gutter-lg">
+      <a href="../home/HomePage.html" class="flex items-center gap-2.5 px-2 py-1">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">CareerNest</span>
+      </a>
+
+      <nav aria-label="Student workspace" class="flex flex-col gap-1">
+        <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../job-search/JobSearchPage.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          <span>Browse Jobs</span>
+        </a>
+        <a href="../my-applications/MyApplications.html" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span>My Applications</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">4</span>
+        </a>
+        <a href="../user-profile/UserProfilePage.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQQz2xW5EJTbZa5k2a-znThAdsm13g7ZsAu85sElkMy0c8ak27OZxJMp8wZhwE02RRsCimggq4cX5jIddEo0XLu0o_uCEHhWMSO5SrKV_V60r8RnW0zczvmVy5cSLlyICdSTT045SaUNKujAY2w30_0ReQGfBaH9ts3QJ5S4dDe0YRnpn5UloJMZKTvb7-bCKR2VginbnMnG2L16qbEWGm1usDiuMpeoKRRGM41LDoFdA26b-d" alt="Ananya Sharma" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+      <div class="min-w-0">
+        <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Ananya Sharma</p>
+        <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">B.S. CS · Class of 2027</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Candidate Profile</h1>
+      <button type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+        <span>Save Changes</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-5xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Personal Information Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQQz2xW5EJTbZa5k2a-znThAdsm13g7ZsAu85sElkMy0c8ak27OZxJMp8wZhwE02RRsCimggq4cX5jIddEo0XLu0o_uCEHhWMSO5SrKV_V60r8RnW0zczvmVy5cSLlyICdSTT045SaUNKujAY2w30_0ReQGfBaH9ts3QJ5S4dDe0YRnpn5UloJMZKTvb7-bCKR2VginbnMnG2L16qbEWGm1usDiuMpeoKRRGM41LDoFdA26b-d" alt="Ananya Sharma" class="w-20 h-20 rounded-full object-cover border-2 border-secondary-container shrink-0">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ananya Sharma</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Open to Internships</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-design-text-token="body-md">B.S. Computer Science · Stanford University · Palo Alto, CA</p>
+            <p class="font-mono text-mono-sm text-outline mt-1" data-design-text-token="mono-sm">ananya.sharma@stanford.edu · (650) 555-0194</p>
+          </div>
+        </div>
+        <a href="../application/ApplicationPage.html" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface hover:bg-secondary-container font-label text-label-lg shrink-0 text-center" data-design-text-token="label-lg">
+          Upload New Resume
+        </a>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Left 7 Cols: Education & Experience -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <!-- Education -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Education</h3>
+              <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">+ Add degree</button>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              </span>
+              <div>
+                <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Stanford University</h4>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">B.S. in Computer Science (Human-Computer Interaction Track)</p>
+                <p class="font-mono text-mono-sm text-outline mt-1 tabular-nums" data-design-text-token="mono-sm">2023 – May 2027 · GPA 3.87 / 4.00</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Experience -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Experience</h3>
+              <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">+ Add role</button>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                </span>
+                <div>
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Undergraduate Software Engineer</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Stanford Digital Systems Lab · Jun 2026 – Sep 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Built accessible React visualization tools for student research datasets, cutting load latency by 38%.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 5 Cols: Skills & Links -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Skills</h3>
+              <button type="button" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Edit</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">TypeScript</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">React</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Python</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">SQL</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Figma</span>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-gutter-sm" data-design-text-token="headline-sm">Portfolio &amp; Links</h3>
+            <div class="flex flex-col gap-2">
+              <a href="#" class="flex items-center justify-between p-2.5 rounded bg-surface-container-low hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">github.com/ananyasharma-dev</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#" class="flex items-center justify-between p-2.5 rounded bg-surface-container-low hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">linkedin.com/in/ananya-sharma</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

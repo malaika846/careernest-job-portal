@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Search — CareerNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2547',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#0F2547',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#0F2547',
+        'tertiary': '#0369A1',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E0F2FE',
+        'on-tertiary-container': '#0F2547',
+        'background': '#F7F9FB',
+        'on-background': '#0F2547',
+        'surface': '#F7F9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE5F0',
+        'surface-container-highest': '#CFDCEB',
+        'on-surface': '#0F2547',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Shell (Public / Discovery) -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/HomePage.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">CareerNest</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../home/HomePage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change" data-design-text-token="body-md">Home</a>
+        <a href="../job-search/JobSearchPage.html" class="font-label text-label-lg text-secondary border-b-2 border-secondary py-5" data-design-text-token="label-lg">Find Jobs</a>
+        <a href="../job-search/JobSearchPage.html?type=internship" class="font-body text-body-md text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change" data-design-text-token="body-md">Internships</a>
+        <a href="../student-dashboard/StudentDashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change" data-design-text-token="body-md">Dashboard</a>
+        <a href="../post-job/PostJobPage.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface py-5 transition-colors duration-state-change" data-design-text-token="body-md">Post a Job</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../login/LoginPage.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <a href="../signup/SignupPage.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Search Banner -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Browse jobs &amp; internships</h1>
+        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">1,921 matching roles</span>
+      </div>
+
+      <form class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+        <div class="md:col-span-5 relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search role, skill, or company" aria-label="Search role, skill, or company" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none">
+        </div>
+        <div class="md:col-span-3 relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">location_on</span>
+          <input type="text" placeholder="Location or Remote" aria-label="Location" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none">
+        </div>
+        <div class="md:col-span-2">
+          <select aria-label="Job category" class="w-full px-3.5 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary-container focus:outline-none">
+            <option>All Categories</option>
+            <option>Software Engineering</option>
+            <option>Product Design</option>
+            <option>Data &amp; AI</option>
+            <option>Finance &amp; Ops</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-2.5 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            Filter Roles
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3:1 Split: Left Ruled Job List + Right Filter Rail -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left 9 Cols: Ruled Job Rows -->
+      <section class="lg:col-span-9 flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Frontend Engineering Intern</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md" data-design-text-token="label-md">Internship</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Northstar Cloud · Remote (US) · Summer 2027</p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$34/hr</span>
+                <span class="text-outline-variant">·</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">React</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">TypeScript</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">2 days ago</span>
+            <div class="flex items-center gap-2">
+              <a href="../job-details/JobDetailsPage.html" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface hover:bg-secondary-container font-label text-label-lg" data-design-text-token="label-lg">View</a>
+              <a href="../application/ApplicationPage.html" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg" data-design-text-token="label-lg">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">layers</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Associate Product Designer</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Full-Time</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vellum Systems · Austin, TX (Hybrid)</p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$88,000/yr</span>
+                <span class="text-outline-variant">·</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Figma</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Design Systems</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">4 days ago</span>
+            <div class="flex items-center gap-2">
+              <a href="../job-details/JobDetailsPage.html" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface hover:bg-secondary-container font-label text-label-lg" data-design-text-token="label-lg">View</a>
+              <a href="../application/ApplicationPage.html" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg" data-design-text-token="label-lg">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">query_stats</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Data Analyst Intern</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md" data-design-text-token="label-md">Internship</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ClearBridge FinTech · New York, NY</p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$31/hr</span>
+                <span class="text-outline-variant">·</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">SQL</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Python</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">1 day ago</span>
+            <div class="flex items-center gap-2">
+              <a href="../job-details/JobDetailsPage.html" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface hover:bg-secondary-container font-label text-label-lg" data-design-text-token="label-lg">View</a>
+              <a href="../application/ApplicationPage.html" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg" data-design-text-token="label-lg">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">security</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Junior Security Analyst</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Full-Time</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">SentinelGrid · Boston, MA (On-site)</p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$92,000/yr</span>
+                <span class="text-outline-variant">·</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">SOC</span>
+                <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Linux</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">5 days ago</span>
+            <div class="flex items-center gap-2">
+              <a href="../job-details/JobDetailsPage.html" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface hover:bg-secondary-container font-label text-label-lg" data-design-text-token="label-lg">View</a>
+              <a href="../application/ApplicationPage.html" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg" data-design-text-token="label-lg">Apply Now</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right 3 Cols: Filter Rail -->
+      <aside class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Filters</h2>
+          <button type="reset" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Reset all</button>
+        </div>
+
+        <fieldset class="flex flex-col gap-2">
+          <legend class="font-label text-label-md text-on-surface mb-1" data-design-text-token="label-md">Role Type</legend>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-secondary">
+              <span>Internship</span>
+            </span>
+            <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">840</span>
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-secondary">
+              <span>Full-Time Grad</span>
+            </span>
+            <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">712</span>
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-secondary">
+              <span>Part-Time</span>
+            </span>
+            <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">369</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-2 pt-gutter-md border-t border-outline-variant">
+          <legend class="font-label text-label-md text-on-surface mb-1" data-design-text-token="label-md">Work Mode</legend>
+          <label class="flex items-center gap-2 cursor-pointer font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-secondary">
+            <span>Remote</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-secondary">
+            <span>Hybrid</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-secondary">
+            <span>On-site</span>
+          </label>
+        </fieldset>
+
+        <div class="pt-gutter-md border-t border-outline-variant">
+          <a href="../student-dashboard/StudentDashboard.html" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded bg-secondary-container text-on-secondary-container hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+            <span>Save Job Alert</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+
+
+</body></html>

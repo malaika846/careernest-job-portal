@@ -1,0 +1,25 @@
+{
+  "name": "careernest-expo",
+  "version": "1.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@expo-google-fonts/inter": "~0.4.2",
+    "@expo-google-fonts/inter-tight": "~0.2.0",
+    "@expo-google-fonts/red-hat-mono": "~0.2.3",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.1.1",
+    "expo-build-properties": "~58.0.12",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.5",
+    "firebase": "^13.4.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  }
+}

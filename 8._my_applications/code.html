@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications — CareerNest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2547',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#0F2547',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBEAFE',
+        'on-secondary-container': '#0F2547',
+        'tertiary': '#0369A1',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E0F2FE',
+        'on-tertiary-container': '#0F2547',
+        'background': '#F7F9FB',
+        'on-background': '#0F2547',
+        'surface': '#F7F9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DCE5F0',
+        'surface-container-highest': '#CFDCEB',
+        'on-surface': '#0F2547',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Student Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="p-gutter-md flex flex-col gap-gutter-lg">
+      <a href="../home/HomePage.html" class="flex items-center gap-2.5 px-2 py-1">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">CareerNest</span>
+      </a>
+
+      <nav aria-label="Student workspace" class="flex flex-col gap-1">
+        <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../job-search/JobSearchPage.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          <span>Browse Jobs</span>
+        </a>
+        <a href="../my-applications/MyApplications.html" class="flex items-center justify-between px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span>My Applications</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">4</span>
+        </a>
+        <a href="../user-profile/UserProfilePage.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md" data-design-text-token="body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQQz2xW5EJTbZa5k2a-znThAdsm13g7ZsAu85sElkMy0c8ak27OZxJMp8wZhwE02RRsCimggq4cX5jIddEo0XLu0o_uCEHhWMSO5SrKV_V60r8RnW0zczvmVy5cSLlyICdSTT045SaUNKujAY2w30_0ReQGfBaH9ts3QJ5S4dDe0YRnpn5UloJMZKTvb7-bCKR2VginbnMnG2L16qbEWGm1usDiuMpeoKRRGM41LDoFdA26b-d" alt="Ananya Sharma" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+      <div class="min-w-0">
+        <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Ananya Sharma</p>
+        <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">B.S. CS · Class of 2027</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Applications</h1>
+      <a href="../job-search/JobSearchPage.html" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-secondary font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+        <span>Find More Roles</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Status Summary Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Submitted</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">4</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-md text-warning" data-design-text-token="label-md">Pending Review</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">2</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-md text-success" data-design-text-token="label-md">Accepted</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">1</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+          <span class="font-label text-label-md text-error" data-design-text-token="label-md">Rejected</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">1</p>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter applications by status">
+        <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">All (4)</button>
+        <button type="button" data-filter="pending" class="filter-tab px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary font-label text-label-md" data-design-text-token="label-md">Pending (2)</button>
+        <button type="button" data-filter="accepted" class="filter-tab px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary font-label text-label-md" data-design-text-token="label-md">Accepted (1)</button>
+        <button type="button" data-filter="rejected" class="filter-tab px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-secondary font-label text-label-md" data-design-text-token="label-md">Rejected (1)</button>
+      </div>
+
+      <!-- Applications Table -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low">
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Role &amp; Company</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Type</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Applied Date</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Status</th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant" id="apps-tbody">
+            <tr data-status="accepted" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-4">
+                <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">UI/UX Design Intern</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Figma · San Francisco, CA</span>
+              </td>
+              <td class="px-gutter-md py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Internship</td>
+              <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Dec 04, 2026</td>
+              <td class="px-gutter-md py-4">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Accepted</span>
+              </td>
+              <td class="px-gutter-md py-4 text-right">
+                <a href="../job-details/JobDetailsPage.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">View Offer</a>
+              </td>
+            </tr>
+
+            <tr data-status="pending" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-4">
+                <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">Frontend Engineering Intern</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Northstar Cloud · Remote</span>
+              </td>
+              <td class="px-gutter-md py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Internship</td>
+              <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Dec 06, 2026</td>
+              <td class="px-gutter-md py-4">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span>
+              </td>
+              <td class="px-gutter-md py-4 text-right">
+                <a href="../job-details/JobDetailsPage.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">View Role</a>
+              </td>
+            </tr>
+
+            <tr data-status="pending" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-4">
+                <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">Data Analyst Intern</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ClearBridge FinTech · New York, NY</span>
+              </td>
+              <td class="px-gutter-md py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Internship</td>
+              <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Dec 01, 2026</td>
+              <td class="px-gutter-md py-4">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span>
+              </td>
+              <td class="px-gutter-md py-4 text-right">
+                <a href="../job-details/JobDetailsPage.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">View Role</a>
+              </td>
+            </tr>
+
+            <tr data-status="rejected" class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-4">
+                <span class="font-title text-title-md text-on-surface block" data-design-text-token="title-md">Associate Product Designer</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Vellum Systems · Austin, TX</span>
+              </td>
+              <td class="px-gutter-md py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full-Time</td>
+              <td class="px-gutter-md py-4 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Nov 24, 2026</td>
+              <td class="px-gutter-md py-4">
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">Rejected</span>
+              </td>
+              <td class="px-gutter-md py-4 text-right">
+                <a href="../job-details/JobDetailsPage.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Feedback</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.filter-tab');
+    const rows = document.querySelectorAll('#apps-tbody tr');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary');
+        tab.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        rows.forEach(r => {
+          r.classList.toggle('hidden', filter !== 'all' && r.dataset.status !== filter);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
